@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반짝반짝 구구단 나라! ✨</title>
+    <meta name="description" content="초등학생 친구들을 위한 재미있고 화려한 구구단 학습 & 게임 앱입니다.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- 메인 홈 화면 -->
+        <section id="home-screen" class="screen active">
+            <h1 class="main-title">✨ 무지개 구구단 ✨</h1>
+            <div class="character-container">
+                <div id="main-character" class="character bounce">🐰</div>
+            </div>
+            <div class="menu-buttons">
+                <button id="btn-learn" class="menu-btn learn-btn" onclick="showScreen('learn-screen')">
+                    <span class="btn-icon">📚</span>
+                    <span class="btn-text">구구단 배우기</span>
+                </button>
+                <button id="btn-game" class="menu-btn game-btn" onclick="showScreen('game-screen')">
+                    <span class="btn-icon">🎮</span>
+                    <span class="btn-text">도전! 구구단 게임</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 학습 화면 -->
+        <section id="learn-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="showScreen('home-screen')">🏠 처음으로</button>
+                <h2>구구단을 외자! ✍️</h2>
+            </header>
+            <div class="grade-selector">
+                <!-- 2~9단 버튼이 JS로 생성됩니다 -->
+            </div>
+            <div id="table-display" class="table-display">
+                <!-- 선택된 단이 여기에 표시됩니다 -->
+            </div>
+        </section>
+
+        <!-- 게임 화면 -->
+        <section id="game-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="showScreen('home-screen')">🏠 처음으로</button>
+                <div class="score-board">점수: <span id="current-score">0</span></div>
+            </header>
+            <div id="game-container" class="game-container">
+                <div class="quiz-area">
+                    <div id="quiz-question" class="quiz-question">
+                        <!-- 5 x 6 = ? -->
+                    </div>
+                </div>
+                <div id="quiz-options" class="quiz-options">
+                    <!-- 보기가 여기에 생성됩니다 -->
+                </div>
+                <div id="feedback" class="feedback"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 파티클 효과용 컨테이너 -->
+    <div id="particle-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
